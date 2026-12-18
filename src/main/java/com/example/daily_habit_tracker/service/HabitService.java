@@ -31,4 +31,16 @@ public class HabitService {
     public Optional<Habit> getHabitById(Long id) {  //It handles situations where a habit might not exist in the database.
         return habitRepository.findById(id);
     }
+
+    // Update an existing habit
+    public Habit updateHabit(Long id, Habit updatedHabit) {
+        Habit existingHabit = habitRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Habit not found"));
+
+        existingHabit.setName(updatedHabit.getName());
+        existingHabit.setDescription(updatedHabit.getDescription());
+        existingHabit.setCompleted(updatedHabit.isCompleted());
+
+        return habitRepository.save(existingHabit);
+    }
 }
