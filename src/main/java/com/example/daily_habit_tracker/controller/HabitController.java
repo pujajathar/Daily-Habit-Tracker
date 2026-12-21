@@ -21,6 +21,14 @@ public class HabitController {
         public List<Habit> getAllHabits() {
             return habitService.getAllHabits();
         }
-    }
+
+
+        // Create a new habit
+        @PostMapping
+        public Habit createHabit(@RequestBody Habit habit) {
+            return habitService.createHabit(habit);
+        }
+
+}
 
 
