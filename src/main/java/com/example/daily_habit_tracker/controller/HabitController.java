@@ -21,6 +21,21 @@ public class HabitController {
         public List<Habit> getAllHabits() {
             return habitService.getAllHabits();
         }
-    }
+
+        // Create a new habit
+        @PostMapping
+        public Habit createHabit(@RequestBody Habit habit) {
+            return habitService.createHabit(habit);
+        }
+
+        // Get a habit by ID
+        @GetMapping("/{id}")
+        public Habit getHabitById(@PathVariable Long id) {
+            return habitService.getHabitById(id)
+                    .orElseThrow(() -> new RuntimeException("Habit not found"));
+        }
+
+
+}
 
 
