@@ -1,0 +1,26 @@
+package com.example.daily_habit_tracker.controller;
+import com.example.daily_habit_tracker.entity.Habit;
+import com.example.daily_habit_tracker.service.HabitService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/habits")
+@CrossOrigin(origins = "http://localhost:5173")
+public class HabitController {
+
+        private final HabitService habitService;
+
+        public HabitController(HabitService habitService) {
+            this.habitService = habitService;
+        }
+
+        // Get all habits
+        @GetMapping
+        public List<Habit> getAllHabits() {
+            return habitService.getAllHabits();
+        }
+    }
+
+
