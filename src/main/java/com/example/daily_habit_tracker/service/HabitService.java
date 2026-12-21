@@ -43,4 +43,13 @@ public class HabitService {
 
         return habitRepository.save(existingHabit);
     }
+
+    // Delete a habit
+    public void deleteHabit(Long id) {
+        Habit habit = habitRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Habit not found"));
+
+        habitRepository.delete(habit);
+    }
+
 }
