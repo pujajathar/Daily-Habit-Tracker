@@ -42,6 +42,12 @@ public class HabitController {
         }
 
 
+        // Delete a habit
+        @DeleteMapping("/{id}")
+        public void deleteHabit(@PathVariable Long id) {
+            habitService.deleteHabit(id);
+        }
+
 }
 
 
