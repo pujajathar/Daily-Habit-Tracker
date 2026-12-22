@@ -35,6 +35,12 @@ public class HabitController {
                     .orElseThrow(() -> new RuntimeException("Habit not found"));
         }
 
+        // Update an existing habit
+        @PutMapping("/{id}")
+        public Habit updateHabit(@PathVariable Long id, @RequestBody Habit updatedHabit) {
+            return habitService.updateHabit(id, updatedHabit);
+        }
+
 
 }
 
